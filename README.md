@@ -1,4 +1,4 @@
-# graphify-automation
+# loop
 
 Automazione giornaliera per aggiornare e unire i grafi di conoscenza graphify del filesystem locale.
 
@@ -18,9 +18,9 @@ Ogni giorno feriale alle 9:45 (ora italiana), questo sistema:
 ## Come è fatto
 
 ```
-graphify-automation/
+loop/
 ├── graphify-daily-update.sh          # script principale
-├── com.tommasoelia.graphify-daily.plist  # LaunchAgent macOS (schedule)
+├── com.tommasoelia.loop.plist  # LaunchAgent macOS (schedule)
 └── README.md                         # questo file
 ```
 
@@ -71,27 +71,27 @@ uv tool install graphifyy
 ### Prima installazione
 
 ```bash
-# 1. Clona o copia questa cartella in /Users/tommasoelia/Git/graphify-automation/
+# 1. Clona o copia questa cartella in /Users/tommasoelia/Git/loop/
 
 # 2. Rendi eseguibile lo script
 chmod +x graphify-daily-update.sh
 
 # 3. Copia il plist in LaunchAgents
-cp com.tommasoelia.graphify-daily.plist ~/Library/LaunchAgents/
+cp com.tommasoelia.loop.plist ~/Library/LaunchAgents/
 
 # 4. Carica il LaunchAgent
-launchctl load ~/Library/LaunchAgents/com.tommasoelia.graphify-daily.plist
+launchctl load ~/Library/LaunchAgents/com.tommasoelia.loop.plist
 
 # 5. Verifica che sia registrato
 launchctl list | grep graphify
-# output atteso: -  0  com.tommasoelia.graphify-daily
+# output atteso: -  0  com.tommasoelia.loop
 ```
 
 ### Test manuale
 
 ```bash
 # Esegui subito (fuori schedule)
-launchctl start com.tommasoelia.graphify-daily
+launchctl start com.tommasoelia.loop
 
 # Oppure direttamente
 /bin/zsh graphify-daily-update.sh
@@ -104,10 +104,10 @@ tail -f ~/Library/Logs/graphify-daily.log
 
 ```bash
 # Disabilita (non gira più alla schedule)
-launchctl unload ~/Library/LaunchAgents/com.tommasoelia.graphify-daily.plist
+launchctl unload ~/Library/LaunchAgents/com.tommasoelia.loop.plist
 
 # Riabilita
-launchctl load ~/Library/LaunchAgents/com.tommasoelia.graphify-daily.plist
+launchctl load ~/Library/LaunchAgents/com.tommasoelia.loop.plist
 ```
 
 ---
@@ -125,9 +125,9 @@ Il plist usa UTC. Aggiorna `Hour` nel plist e ricarica:
 
 ```bash
 # dopo aver modificato il plist
-launchctl unload ~/Library/LaunchAgents/com.tommasoelia.graphify-daily.plist
-cp com.tommasoelia.graphify-daily.plist ~/Library/LaunchAgents/
-launchctl load ~/Library/LaunchAgents/com.tommasoelia.graphify-daily.plist
+launchctl unload ~/Library/LaunchAgents/com.tommasoelia.loop.plist
+cp com.tommasoelia.loop.plist ~/Library/LaunchAgents/
+launchctl load ~/Library/LaunchAgents/com.tommasoelia.loop.plist
 ```
 
 ### Cambiare modello Claude
@@ -154,7 +154,7 @@ launchctl list | grep graphify
 ### Rimozione completa
 
 ```bash
-launchctl unload ~/Library/LaunchAgents/com.tommasoelia.graphify-daily.plist
-rm ~/Library/LaunchAgents/com.tommasoelia.graphify-daily.plist
-rm -rf /Users/tommasoelia/Git/graphify-automation
+launchctl unload ~/Library/LaunchAgents/com.tommasoelia.loop.plist
+rm ~/Library/LaunchAgents/com.tommasoelia.loop.plist
+rm -rf /Users/tommasoelia/Git/loop
 ```

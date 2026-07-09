@@ -3,17 +3,17 @@
 <plist version="1.0">
 <dict>
     <key>Label</key>
-    <string>com.tommasoelia.graphify-daily</string>
+    <string>com.tommasoelia.loop</string>
 
     <key>ProgramArguments</key>
     <array>
         <string>/bin/zsh</string>
-        <string>/Users/tommasoelia/Git/graphify-automation/graphify-daily-update.sh</string>
+        <string>/Users/tommasoelia/Git/loop/graphify-daily-update.sh</string>
     </array>
 
-    <!-- 9:45 Europe/Rome                                          -->
-    <!-- Ora legale CEST (mar–ott): 9:45 CEST = 07:45 UTC → Hour=7  -->
-    <!-- Ora solare CET  (ott–mar): 9:45 CET  = 08:45 UTC → Hour=8  -->
+    <!-- 9:45 Europe/Rome via TZ-aware wrapper                       -->
+    <!-- Fires Mon–Fri at BOTH 07:45 and 08:45 UTC                   -->
+    <!-- graphify-daily-update.sh checks TZ offset and skips if wrong -->
     <key>StartCalendarInterval</key>
     <array>
         <dict><key>Weekday</key><integer>1</integer><key>Hour</key><integer>7</integer><key>Minute</key><integer>45</integer></dict>
@@ -21,6 +21,11 @@
         <dict><key>Weekday</key><integer>3</integer><key>Hour</key><integer>7</integer><key>Minute</key><integer>45</integer></dict>
         <dict><key>Weekday</key><integer>4</integer><key>Hour</key><integer>7</integer><key>Minute</key><integer>45</integer></dict>
         <dict><key>Weekday</key><integer>5</integer><key>Hour</key><integer>7</integer><key>Minute</key><integer>45</integer></dict>
+        <dict><key>Weekday</key><integer>1</integer><key>Hour</key><integer>8</integer><key>Minute</key><integer>45</integer></dict>
+        <dict><key>Weekday</key><integer>2</integer><key>Hour</key><integer>8</integer><key>Minute</key><integer>45</integer></dict>
+        <dict><key>Weekday</key><integer>3</integer><key>Hour</key><integer>8</integer><key>Minute</key><integer>45</integer></dict>
+        <dict><key>Weekday</key><integer>4</integer><key>Hour</key><integer>8</integer><key>Minute</key><integer>45</integer></dict>
+        <dict><key>Weekday</key><integer>5</integer><key>Hour</key><integer>8</integer><key>Minute</key><integer>45</integer></dict>
     </array>
 
     <key>StandardOutPath</key>

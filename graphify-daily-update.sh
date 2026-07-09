@@ -1,9 +1,18 @@
 #!/bin/zsh
 # Daily graphify update — Git (AST) + OneDrive raw (Sonnet semantic) → cross-domain merge
 # Schedule: weekdays at 9:45 Europe/Rome via LaunchAgent
-# Source: /Users/tommasoelia/Git/graphify-automation/
+# Source: /Users/tommasoelia/Git/loop/
 
 set -euo pipefail
+
+# TZ-aware guard — plist fires both 07:45 and 08:45 UTC,
+# only one is 9:45 Europe/Rome depending on DST. Skip wrong one.
+hour=$(date '+%-H')
+min=$(date '+%-M')
+if [[ "$hour" -ne 9 ]] || [[ "$min" -lt 40 ]]; then
+    echo "TZ guard: skipping — local time $(date '+%H:%M') not ~09:45"
+    exit 0
+fi
 
 export PATH="/Users/tommasoelia/.local/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin"
 
